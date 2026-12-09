@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Yaroqlilik muddati ogohlantirishi ({{ kun }} kun ichida)</h2>
+
+<h3>Muddati o‘tgan dorilar</h3>
+<ul>
+  {% for d in natija.muddati_otgan %}
+    <li>{{ d.nomi }} — {{ d.yaroqlilik_muddati }}</li>
+  {% else %}
+    <li>Muddati o‘tgan dori yo‘q</li>
+  {% endfor %}
+</ul>
+
+<h3>Muddati yaqinlashgan dorilar</h3>
+<ul>
+  {% for d in natija.yaqinlashgan %}
+    <li>{{ d.nomi }} — {{ d.yaroqlilik_muddati }}</li>
+  {% else %}
+    <li>Yaqinlashgan muddat yo‘q</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Tahrirlash' if dori else 'Yangi dori' }}</h1>
+<form method="post">
+  <label>Nomi <input name="nomi" value="{{ dori.nomi if dori else '' }}" required></label><br>
+  <label>Ishlab chiqaruvchi <input name="ishlab_chiqaruvchi" value="{{ dori.ishlab_chiqaruvchi or '' if dori else '' }}"></label><br>
+  <label>Narx <input name="narx" type="number" step="0.01" min="0.01" value="{{ dori.narx if dori else '' }}" required></label><br>
+  <label>Qoldiq <input name="qoldiq" type="number" min="0" value="{{ dori.qoldiq if dori else 0 }}" required></label><br>
+  <label>Yaroqlilik muddati <input name="yaroqlilik_muddati" type="date" value="{{ dori.yaroqlilik_muddati if dori else '' }}" required></label><br>
+  <label>Kategoriya
+    <select name="kategoriya_id">
+      {% for k in kategoriyalar %}
+      <option value="{{ k.id }}" {% if dori and dori.kategoriya_id == k.id %}selected{% endif %}>{{ k.nomi }}</option>
+      {% endfor %}
+    </select>
+  </label><br>
+  <button>Saqlash</button>
+</form>
+{% endblock %}

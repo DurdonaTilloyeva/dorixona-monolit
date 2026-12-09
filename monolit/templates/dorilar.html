@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dorilar</h1>
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Nomi bo‘yicha qidirish">
+  <button>Qidirish</button>
+</form>
+<table border="1">
+  <tr><th>Nomi</th><th>Narx</th><th>Qoldiq</th><th>Muddat</th><th>Amallar</th></tr>
+  {% for d in dorilar %}
+  <tr>
+    <td>{{ d.nomi }}</td>
+    <td>{{ d.narx }}</td>
+    <td>{{ d.qoldiq }}</td>
+    <td>{{ d.yaroqlilik_muddati }}</td>
+    <td>
+      <a href="{{ url_for('dori_tahrirlash', dori_id=d.id) }}">Tahrirlash</a>
+      <form method="post" action="{{ url_for('dori_ochirish', dori_id=d.id) }}" style="display:inline">
+        <button>O‘chirish</button>
+      </form>
+      <form method="post" action="{{ url_for('sotuv', dori_id=d.id) }}" style="display:inline">
+        <input name="miqdor" type="number" min="1" value="1" style="width:60px">
+        <button>Sotish</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Dori topilmadi</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dorixona boshqaruvi</h1>
+<p>Dorilar soni: {{ dori_soni }}</p>
+<p>Kategoriyalar soni: {{ kategoriya_soni }}</p>
+<p>Jami tushum: {{ jami_tushum }}</p>
+<h2>Kam qolgan dorilar (10 dan kam)</h2>
+<ul>
+  {% for d in kam_qolgan %}<li>{{ d.nomi }} — {{ d.qoldiq }}</li>
+  {% else %}<li>Yo‘q</li>{% endfor %}
+</ul>
+{% endblock %}

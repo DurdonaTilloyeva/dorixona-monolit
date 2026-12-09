@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorixona</title>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">Bosh sahifa</a> |
+    <a href="{{ url_for('dorilar') }}">Dorilar</a> |
+    <a href="{{ url_for('dori_qosh') }}">Dori qo‘shish</a> |
+    <a href="{{ url_for('ogohlantirish') }}">Ogohlantirish</a>
+  </nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<p class="{{ cat }}">{{ msg }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>
